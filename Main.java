@@ -3,6 +3,10 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class Main extends JPanel implements KeyListener {
+  private boolean inMapEditor = false;
+  if (key == KeyEvent.VK_M) {
+    inMapEditor = !inMapEditor;
+  }
   // Map representation (1 = wall, 0 = empty space)
   int[][] map = {
     {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
@@ -294,6 +298,9 @@ public class Main extends JPanel implements KeyListener {
 
   @Override
   public void keyTyped(KeyEvent e) {
+    if (e.getKeyCode() == KeyEvent.VK_M) {
+      inMapEditor = !inMapEditor;
+    }
   }
   //updates the player position when keys pressed
   void update() {
